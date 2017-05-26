@@ -1,0 +1,22 @@
+- Each team member should build one part.
+- Short presentation before finals.
+- Common code in one or more header file.
+- Dynamic data structure.
+- Two or more structure.
+- Processing should be menu driven
+  - Add a data
+  - Delete data
+  - Find and display one element using primary key
+  - if secondary key is being used then search by that too
+  - Write data to file
+  - Quit
+- At the end of program file is written in same format from which program can start again
+- Data diagram
+- Structure Charts
+- Weekly reports
+- Test case for the final presentation
+- Individually test code through drivers
+- Documentation of individual parts
+- Everyone creates a part of the final documentation
+- Participate in team meetings
+- Presentation participation
