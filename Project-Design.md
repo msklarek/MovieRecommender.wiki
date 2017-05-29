@@ -131,8 +131,84 @@ Data structures which we will use : HashTable, LinkedList and Heap. (Three which
 7. main method / Menu class
 
 
+## Module Breakdown
+
+**Files.h**
+
+This should support reading, writing files
+
+- readFile(string filepath) : List<string>
+- writeFile(string filepath) : List<string>
 
 
+**Movies.h**
 
+class:MovieDetails
+- movieId:int 
+- movieName:string
+- avgRating:double 
+- HashTable<movieId:int, movieDetail:MovieDetails>
+- Heap<movieId:int> - movies sorted by avg rating
+- load(filename:string) = reads the file using **Files.h** initialize the hashtable
+- addMovie(movieName:string) add the movie to hashtable with a new unique id if it does not already exists else throws exception
+- deleteMovie(movieId:int) - deletes the movie if it exists else throw exceptions. When a movie is deleted we also
+delete all its rating from UserRatings.h see below. 
+- getId(movieName:string): int - returns the id of the movie if it exists else return null
+- getName(movieId:int) : string - returns the name of the movie if it exists else returns null
+- getTop(num:int) : List<movieId> - return top num movies
 
- 
+**UserRating.h**
+
+class:MovieRating
+- movieId:int
+- rating:int
+class:UserRating
+- HashTable<userId:int, rating:List<MovieRating>)
+- HashTable<movieId:int, ratedUsers:List<userId>) - stores list of users who have rated a movie
+- load(filename:string) - reads the file using **Files.h** initialize the hashtables
+- addRating(userId:int, movieId:int, rating:int) - adds the rating for the movie for the user if it doesn't exists else throw exception. This will also add entry in HashTable<movieId:int, ratedUsers:List<userId>) to represent that this user has rated this movie. 
+- deleteRating(userId:int, movieId:int) - deletes the rating for the given user for the given movie if it exists.
+This should also remove entry from HashTable<movieId:int, ratedUsers:List<userId>)
+- updateRating(userId:int, movieId:int, rating:int) - updates the rating if it exists else throws an exception
+
+**HashTable.h**
+
+Our HashTable data structure. We want to support for 
+- HashTable<movieId:int, movieDetail:MovieDetails>
+- HashTable<userId:int, rating:List<MovieRating>)
+- HashTable<movieId:int, ratedUsers:List<userId>)
+
+Operations
+- add
+- delete
+- get
+- exists
+
+Here our key is always the same i.e. int but values are different. We need to figure out how to do this. Maybe we
+can use templates or something.
+
+**LinkedList.h**
+
+Our list data structure. We want to support the following:
+- List<int>
+- List<MovieRating>
+
+Operations
+- add
+- delete
+- update
+- exists
+
+**Heap.h**
+
+Our heap data structure. We want to support this
+- Heap<int>
+Operations
+- add
+- delete
+- top(number: int)
+
+**main.cpp**
+
+This is the driver it will use the above and show the menu to do operations as discussed above.
+
