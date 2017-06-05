@@ -190,8 +190,8 @@ can use templates or something.
 **LinkedList.h**
 
 Our list data structure. We want to support the following:
-- List <int>
-- List <MovieRating>
+- List:int
+- List:MovieRating
 
 Operations
 - add
